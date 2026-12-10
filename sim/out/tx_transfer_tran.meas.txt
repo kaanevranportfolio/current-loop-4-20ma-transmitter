@@ -1,0 +1,20 @@
+.meas tran i_0v avg i(r_load) from 1.5m to 2.8m:
+     0.00400007
+.meas tran i_2v avg i(r_load) from 4.5m to 5.8m:
+     0.00719983
+.meas tran i_4v avg i(r_load) from 7.5m to 8.8m:
+         0.0104
+.meas tran i_5v avg i(r_load) from 10.5m to 11.8m:
+      0.0120001
+.meas tran i_6v avg i(r_load) from 13.5m to 14.8m:
+      0.0136002
+.meas tran i_8v avg i(r_load) from 16.5m to 17.8m:
+      0.0168004
+.meas tran i_10v avg i(r_load) from 19.5m to 20.8m:
+      0.0200006
+.meas tran i_12v avg i(r_load) from 22.5m to 23.8m:
+      0.0202836
+.meas tran i_m1v avg i(r_load) from 27.5m to 28.8m:
+     0.00399965
+.meas tran i_in_10v avg i(v_in) from 19.5m to 20.8m:
+     -4.88044e-05

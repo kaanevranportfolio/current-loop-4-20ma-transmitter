@@ -1,0 +1,6 @@
+criterion	type	value	state	why
+K2.1	file	docs\VALUES.md	OK	
+K2.2	tickets	-	OK	
+K2.3	report	docs\design\verification.md	OK	
+K2.4	file	docs\figures\*.png	OK	
+K2.5	approval	-	OK	

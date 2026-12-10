@@ -1,0 +1,1 @@
+tx_transfer_tran.qraw -> C:\Users\kaane\LTSpice_Projects\current-loop-4-20ma-transmitter\sim\out\tx_transfer_tran.csv: 3149 points, 3149 rows written, 1 step(s)

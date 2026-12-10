@@ -1,0 +1,38 @@
+* Standalone M1 Qualification: XTR115 + BCP56-16 + SI2309CDS + SMBJ36A
+.include models\XTR115_behav.lib
+.include models\BCP56_16.lib
+.include models\SI2309CDS.lib
+.include models\SMBJ36A.lib
+
+* Loop supply and 250 ohm receiver shunt
+V_LOOP v_loop 0 24
+R_LOAD v_load 0 250
+
+* Low-drop P-MOSFET reverse polarity protection (D=v_loop, G=v_gate, S=v_prot)
+X_PMOS v_loop v_gate v_prot SI2309CDS
+D_Z15 v_gate v_prot DZ15V
+.model DZ15V D(IS=1e-14 BV=15 IBV=1m RS=5)
+R_GATE v_gate v_load 100k
+
+* Unidirectional TVS after reverse-polarity FET
+X_TVS v_prot v_load SMBJ36A
+C_BYP v_prot v_load 0.1u
+
+* XTR115 2-wire transmitter + BCP56-16 external NPN pass transistor
+X_U1 vref iin iret v_load e_node b_node v_prot vreg XTR115
+X_Q1 b_node v_prot e_node BCP56_16
+
+* Input scaling: 40 uA zero-scale (VREF=2.5V / 62.5k) + 0..160 uA span (0..10V / 62.5k)
+R_OFF vref iin 62.5k
+R_IN v_in_src iin 62.5k
+V_IN v_in_src iret {VIN_VAL}
+
+.step param VIN_VAL list 0 10
+* Max step = 10 us for clean settling capture
+.tran 10u 5m 0 10u
+.save V(v_loop) V(v_prot) V(v_load) V(iret) V(vref) V(vreg) I(R_LOAD)
+
+.meas TRAN i_out_avg AVG I(R_LOAD) FROM 2m TO 5m
+.meas TRAN v_drop_pmos AVG V(v_loop)-V(v_prot) FROM 2m TO 5m
+.meas TRAN vref_avg AVG V(vref)-V(iret) FROM 2m TO 5m
+.end

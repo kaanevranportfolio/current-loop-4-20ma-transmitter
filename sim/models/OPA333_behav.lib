@@ -1,0 +1,25 @@
+* OPA333 Behavioral Macromodel (Datasheet-derived from TI SBOS351E)
+* Zero-drift, rail-to-rail I/O, 1.8 V to 5.5 V supply, IQ = 17 uA typ, GBW = 350 kHz
+* Pin order: 1=INP, 2=INN, 3=VP, 4=VN, 5=OUT
+.SUBCKT OPA333 INP INN VP VN OUT
+* Quiescent supply current (~17 uA typ)
+G_IQ VP VN VALUE = {LIMIT(V(VP,VN)-1.5, 0, 1) * 17u}
+* High input impedance + ESD clamp diodes
+R_INP INP VN 100MEG
+R_INN INN VN 100MEG
+D_ESDP1 INP VP D_ESD_OPA
+D_ESDN1 VN INP D_ESD_OPA
+D_ESDP2 INN VP D_ESD_OPA
+D_ESDN2 VN INN D_ESD_OPA
+.MODEL D_ESD_OPA D(IS=1e-13 RS=20 BV=7)
+* Dominant-pole gain stage (A_OL = 1e6, GBW ~ 350 kHz) with anti-windup rail clamp
+G_GAIN VN GAIN_NODE VALUE = {LIMIT(V(INP,INN), -1m, 1m) * 1e-3}
+R_GAIN GAIN_NODE VN 1e9
+C_GAIN GAIN_NODE VN 450p
+D_CLMP_H GAIN_NODE VP D_CLMP
+D_CLMP_L VN GAIN_NODE D_CLMP
+.MODEL D_CLMP D(IS=1e-12 N=1.0 RS=1)
+* Rail-to-rail output stage (clamped to [VN, VP - 0.03 V])
+B_OUT OUT_INT VN V = LIMIT(V(GAIN_NODE,VN), 0, MAX(V(VP,VN)-0.03, 0))
+R_OUT OUT_INT OUT 50
+.ENDS OPA333

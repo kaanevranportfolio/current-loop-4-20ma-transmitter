@@ -1,0 +1,15 @@
+* SMBJ36A-13-F Unidirectional TVS Diode (Datasheet-derived, Diodes Inc. ds19002)
+* VRWM = 36 V, VBR = 40.0 V min @ 1 mA, VC = 58.1 V @ 10.3 A, 600 W SMB
+* Pins: 1=K (Cathode), 2=A (Anode)
+.SUBCKT SMBJ36A K A
+D_TVS A K D_SMBJ36A
+.MODEL D_SMBJ36A D (
++ IS=1e-14
++ RS=1.5
++ BV=40.0
++ IBV=1m
++ CJO=450p
++ M=0.33
++ TT=50n
++ )
+.ENDS SMBJ36A

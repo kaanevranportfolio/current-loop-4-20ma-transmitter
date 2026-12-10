@@ -1,0 +1,44 @@
+* 4-20 mA Transmitter: Step Response (0->10 V & 10->0 V) with Cable Capacitance 0..10 nF (K10)
+.include models\XTR115_behav_v2.lib
+.include models\BCP56_16.lib
+.include models\SI2309CDS.lib
+.include models\SMBJ36A.lib
+.include models\OPA333_behav.lib
+.include models\BAV99.lib
+
+.step param CCAB list 1p 1n 10n
+
+V_LOOP v_loop 0 24
+R_LOAD v_load 0 250
+C_CABLE v_loop v_load {CCAB}
+
+X_PMOS v_loop v_gate v_prot SI2309CDS
+D_Z15 v_gate v_prot DZ15V
+.model DZ15V D(IS=1e-14 BV=15 IBV=1m RS=5)
+R_GATE v_gate iret 470k
+
+X_TVS v_prot v_load SMBJ36A
+C_BYP v_prot v_load 0.1u
+
+X_U1 vref iin iret v_load e_node b_node v_prot vreg XTR115
+X_Q1 b_node v_prot e_node BCP56_16
+
+* 0->10 V at t=1 ms, 10->0 V at t=25 ms (rise/fall = 10 us)
+V_IN v_in_src iret PWL(0 0 1m 0 1.01m 10 25m 10 25.01m 0 50m 0)
+R_DIV1 v_in_src v_div 105k
+R_DIV2 v_div iret 100k
+X_CLAMP iret vreg v_div BAV99
+X_U2 v_div v_buf vreg iret v_buf OPA333
+
+R_OFF vref iin 62.5k
+R_SPAN v_buf iin 30.47k
+
+* Max step = 1 us (1/10 of 10 us input edge)
+.tran 1u 50m 0 1u
+.save V(v_in_src) I(R_LOAD)
+
+.meas TRAN i_max_rise MAX I(R_LOAD) FROM 1m TO 25m
+.meas TRAN i_min_fall MIN I(R_LOAD) FROM 25m TO 50m
+.meas TRAN i_steady_high AVG I(R_LOAD) FROM 20m TO 24.9m
+.meas TRAN i_steady_low AVG I(R_LOAD) FROM 45m TO 50m
+.end

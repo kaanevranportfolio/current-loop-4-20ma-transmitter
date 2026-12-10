@@ -1,0 +1,15 @@
+.meas tran i_out_avg avg i(r_load) from 2m to 5m:
+   1  0.0200006
+   2  0.0200006
+   3  0.0200006
+   4  0.0200006
+.meas tran v_comp_ic avg v(v_prot)-v(v_load) from 2m to 5m:
+   1    7.58221
+   2    17.9893
+   3    11.9875
+   4    30.9894
+.meas tran v_ce_q1 avg v(v_prot)-v(e_node) from 2m to 5m:
+   1      7.087
+   2    17.4941
+   3    11.4923
+   4    30.4942

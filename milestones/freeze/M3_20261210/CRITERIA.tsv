@@ -1,0 +1,6 @@
+criterion	type	value	state	why
+K3.1	file	hardware\*.kicad_pcb	OK	
+K3.2	tickets	-	OK	
+K3.3	report	docs\review\layout_audit.md	OK	
+K3.4	file	hardware\production\*	OK	
+K3.5	approval	-	OK	

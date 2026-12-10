@@ -1,0 +1,7 @@
+criterion	type	value	state	why
+K1.1	file	prep\shortlist.md	OK	
+K1.2	tickets	-	OK	
+K1.3	file	docs\sim\models\*.check.md	OK	
+K1.4	file	docs\check\pinmap_*.pdf	OK	
+K1.5	file	sim\qual_*\summary.md	OK	
+K1.6	approval	-	OK	

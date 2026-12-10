@@ -1,0 +1,16 @@
+* BAV99 Dual Series High-Speed Switching Diode (Datasheet-derived, Nexperia)
+* VR = 100 V, IF = 215 mA, IR < 5 nA @ 25 C
+* Pins: 1=A1 (Anode 1), 2=K2 (Cathode 2), 3=MID (Common K1/A2)
+.SUBCKT BAV99 A1 K2 MID
+D1 A1 MID D_BAV99
+D2 MID K2 D_BAV99
+.MODEL D_BAV99 D (
++ IS=2.5e-9
++ N=1.8
++ RS=0.8
++ BV=100
++ IBV=100u
++ CJO=1.5p
++ TT=4n
++ )
+.ENDS BAV99

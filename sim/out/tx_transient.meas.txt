@@ -1,0 +1,16 @@
+.meas tran i_max_rise max i(r_load) from 1m to 25m:
+   1  0.0200006
+   2  0.0200006
+   3  0.0200006
+.meas tran i_min_fall min i(r_load) from 25m to 50m:
+   1 0.00400007
+   2 0.00400007
+   3 0.00400007
+.meas tran i_steady_high avg i(r_load) from 20m to 24.9m:
+   1  0.0200006
+   2  0.0200006
+   3  0.0200006
+.meas tran i_steady_low avg i(r_load) from 45m to 50m:
+   1 0.00400007
+   2 0.00400007
+   3 0.00400007

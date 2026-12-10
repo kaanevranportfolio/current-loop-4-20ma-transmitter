@@ -1,0 +1,15 @@
+* BAT54S Dual Series Schottky Barrier Diode (Datasheet-derived, Nexperia/Vishay)
+* VR = 30 V, IF = 200 mA, VF ~ 0.32 V @ 1 mA
+* Pins: 1=A1 (Anode 1), 2=K2 (Cathode 2), 3=MID (Common K1/A2)
+.SUBCKT BAT54S A1 K2 MID
+D1 A1 MID D_BAT54
+D2 MID K2 D_BAT54
+.MODEL D_BAT54 D (
++ IS=9.5e-8
++ N=1.05
++ RS=2.2
++ BV=35
++ IBV=100u
++ CJO=10p
++ )
+.ENDS BAT54S

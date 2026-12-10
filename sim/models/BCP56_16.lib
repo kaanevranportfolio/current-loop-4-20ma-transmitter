@@ -1,0 +1,27 @@
+* BCP56-16T1G NPN Medium-Power Transistor (Datasheet-derived, onsemi BCP56T1-D)
+* VCEO = 80 V, IC = 1 A, hFE(16) = 100..250, Package: SOT-223
+* Pins: 1=B (Base), 2=C (Collector), 3=E (Emitter)
+.SUBCKT BCP56_16 B C E
+Q1 C B E Q_BCP56_16
+.MODEL Q_BCP56_16 NPN (
++ IS=2.1e-12
++ BF=160
++ VAF=75
++ IKF=0.7
++ ISE=1.2e-11
++ NE=2.0
++ BR=4
++ NC=2.0
++ RE=0.15
++ RC=0.6
++ RB=0.8
++ CJE=35e-12
++ VJE=0.65
++ MJE=0.33
++ CJC=18e-12
++ VJC=0.75
++ MJC=0.33
++ TF=400e-12
++ TR=50e-9
++ )
+.ENDS BCP56_16

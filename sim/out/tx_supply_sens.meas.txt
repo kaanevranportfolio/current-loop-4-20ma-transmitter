@@ -1,0 +1,8 @@
+.meas tran i_0v avg i(r_load) from 2m to 3.9m:
+   1 0.00400007
+   2 0.00400007
+   3 0.00400007
+.meas tran i_10v avg i(r_load) from 9m to 12m:
+   1  0.0200006
+   2  0.0200006
+   3  0.0200006

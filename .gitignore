@@ -11,3 +11,5 @@ toolbox/component-selector/.env
 docs/ref/*.pdf
 *-backups/
 *.lck
+*.db
+*_lt.progress.json

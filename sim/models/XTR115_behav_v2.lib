@@ -1,0 +1,30 @@
+* XTR115 Behavioral Macromodel v2 (Datasheet-derived from TI SBOS124C)
+* Physical current-divider topology: R1 = 2.475 kohm (IIN-IO), R2 = 25 ohm (IRET-IO)
+* Pin order matches SOIC-8 (D) package:
+*   1: VREF  (2.500 V reference output, referenced to IRET)
+*   2: IIN   (Current input, virtual ground to IRET)
+*   3: IRET  (Local return for input circuitry, VREF and VREG)
+*   4: IO    (Loop return / negative supply terminal)
+*   5: E     (External NPN emitter connection, tied to IRET)
+*   6: B     (External NPN base drive)
+*   7: VP    (V+ loop supply, 7.5 V to 36 V)
+*   8: VREG  (5.0 V regulator output, referenced to IRET)
+.SUBCKT XTR115 VREF IIN IRET IO E B VP VREG
+* External NPN emitter connects to IRET (all IRET + E current flows through R2 = 25 ohm)
+R_E E IRET 0.01
+* 99:1 precision current-divider resistors (I_IO = I_R1 + I_R2 = 100 * I_IN when V(IIN)=V(IRET))
+R1 IIN IO 2.475k
+R2 IRET IO 25
+* Quiescent supply current (~200 uA typ at 24 V per SBOS124C, returns to IRET)
+G_IQ VP IRET VALUE = {LIMIT(V(VP,IO)-1.0, 0, 1) * 200u}
+* 2.500 V precision reference (pin 1)
+E_VREF VREF_INT IRET VALUE = {2.500 * LIMIT((V(VP,IO)-5.0)/2.5, 0, 1)}
+R_VREF VREF_INT VREF 1
+* 5.0 V regulator (pin 8)
+E_VREG VREG_INT IRET VALUE = {5.000 * LIMIT((V(VP,IO)-5.5)/2.0, 0, 1)}
+R_VREG VREG_INT VREG 10
+* Error amplifier: powered from VP so base current I_B flows from V+ (not IO!)
+B_AMP B_INT VP V = LIMIT(1e5 * V(IIN, IRET), 0, MAX(V(VP,IO)-0.5, 0)) - V(VP, IO)
+R_B B_INT B 50
+C_COMP B_INT IO 10n
+.ENDS XTR115

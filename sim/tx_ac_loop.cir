@@ -1,0 +1,41 @@
+* 4-20 mA Transmitter: AC Loop Stability & Phase Margin vs Cable Capacitance (K10)
+.include models\XTR115_behav_v2.lib
+.include models\BCP56_16.lib
+.include models\SI2309CDS.lib
+.include models\SMBJ36A.lib
+.include models\OPA333_behav.lib
+.include models\BAV99.lib
+
+.step param CCAB list 1p 1n 10n
+
+V_LOOP v_loop 0 24
+R_LOAD v_load 0 250
+C_CABLE v_loop v_load {CCAB}
+
+X_PMOS v_loop v_gate v_prot SI2309CDS
+D_Z15 v_gate v_prot DZ15V
+.model DZ15V D(IS=1e-14 BV=15 IBV=1m RS=5)
+R_GATE v_gate iret 470k
+
+X_TVS v_prot v_load SMBJ36A
+C_BYP v_prot v_load 0.1u
+
+X_U1 vref iin iret v_load e_node b_node v_prot vreg XTR115
+V_AC b_q1 b_node AC 1
+X_Q1 b_q1 v_prot e_node BCP56_16
+
+V_IN v_in_src iret 5
+R_DIV1 v_in_src v_div 105k
+R_DIV2 v_div iret 100k
+X_CLAMP iret vreg v_div BAV99
+X_U2 v_div v_buf vreg iret v_buf OPA333
+
+R_OFF vref iin 62.5k
+R_SPAN v_buf iin 30.4878k
+
+.ac dec 40 1 10Meg
+.save V(b_node) V(b_q1)
+
+.meas AC f_0db WHEN mag(V(b_node)/V(b_q1))=1
+.meas AC pm_deg FIND ph(V(b_node)/V(b_q1)) AT=f_0db
+.end

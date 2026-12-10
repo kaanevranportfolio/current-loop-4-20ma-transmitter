@@ -1,0 +1,23 @@
+* SI2309CDS-T1-GE3 P-Channel MOSFET (Datasheet-derived, Vishay 68980)
+* VDS = -60 V, RDS(on) ~ 380 mOhm @ VGS = -10 V, Package: SOT-23
+* Pins: 1=D (Drain), 2=G (Gate), 3=S (Source)
+.SUBCKT SI2309CDS D G S
+M1 D G S S PMOS_SI2309
+D_BODY D S D_BODY_SI2309
+.MODEL PMOS_SI2309 PMOS (
++ LEVEL=1
++ VTO=-2.2
++ KP=0.35
++ RD=0.15
++ RS=0.15
++ CBD=120p
++ CBS=120p
++ )
+.MODEL D_BODY_SI2309 D (
++ IS=1e-11
++ RS=0.1
++ BV=60
++ IBV=250u
++ CJO=100p
++ )
+.ENDS SI2309CDS

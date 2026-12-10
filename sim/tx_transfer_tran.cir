@@ -1,0 +1,57 @@
+* 4-20 mA Transmitter: Transfer Curve, Linearity, Input Impedance & Out-of-Range Clamp (K1, K2, K3, K7)
+.include models\XTR115_behav_v2.lib
+.include models\BCP56_16.lib
+.include models\SI2309CDS.lib
+.include models\SMBJ36A.lib
+.include models\OPA333_behav.lib
+.include models\BAV99.lib
+
+V_LOOP v_loop 0 24
+R_LOAD v_load 0 250
+
+X_PMOS v_loop v_gate v_prot SI2309CDS
+D_Z15 v_gate v_prot DZ15V
+.model DZ15V D(IS=1e-14 BV=15 IBV=1m RS=5)
+R_GATE v_gate iret 470k
+
+X_TVS v_prot v_load SMBJ36A
+C_BYP v_prot v_load 0.1u
+
+X_U1 vref iin iret v_load e_node b_node v_prot vreg XTR115
+X_Q1 b_node v_prot e_node BCP56_16
+
+* Staircase PWL: 0, 2, 4, 5, 6, 8, 10, 12, -1 V (3 ms per plateau)
+V_IN v_in_src iret PWL(
++ 0m 0    2.9m 0
++ 3m 2    5.9m 2
++ 6m 4    8.9m 4
++ 9m 5   11.9m 5
++ 12m 6  14.9m 6
++ 15m 8  17.9m 8
++ 18m 10 20.9m 10
++ 21m 12 23.9m 12
++ 24m -1 29m -1)
+
+R_DIV1 v_in_src v_div 105k
+R_DIV2 v_div iret 100k
+X_CLAMP iret vreg v_div BAV99
+X_U2 v_div v_buf vreg iret v_buf OPA333
+
+R_OFF vref iin 62.5k
+R_SPAN v_buf iin 30.47k
+
+* Max step = 10 us (1/10 of 100 us PWL transition edge)
+.tran 10u 29m 0 10u
+.save V(v_in_src) V(v_div) V(v_buf) V(vref) V(vreg) V(v_prot) V(v_load) I(R_LOAD) I(V_IN)
+
+.meas TRAN i_0v  AVG I(R_LOAD) FROM 1.5m TO 2.8m
+.meas TRAN i_2v  AVG I(R_LOAD) FROM 4.5m TO 5.8m
+.meas TRAN i_4v  AVG I(R_LOAD) FROM 7.5m TO 8.8m
+.meas TRAN i_5v  AVG I(R_LOAD) FROM 10.5m TO 11.8m
+.meas TRAN i_6v  AVG I(R_LOAD) FROM 13.5m TO 14.8m
+.meas TRAN i_8v  AVG I(R_LOAD) FROM 16.5m TO 17.8m
+.meas TRAN i_10v AVG I(R_LOAD) FROM 19.5m TO 20.8m
+.meas TRAN i_12v AVG I(R_LOAD) FROM 22.5m TO 23.8m
+.meas TRAN i_m1v AVG I(R_LOAD) FROM 27.5m TO 28.8m
+.meas TRAN i_in_10v AVG I(V_IN) FROM 19.5m TO 20.8m
+.end

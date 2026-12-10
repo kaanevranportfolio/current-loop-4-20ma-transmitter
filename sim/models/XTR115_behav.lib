@@ -1,0 +1,34 @@
+* XTR115 Behavioral Macromodel (Datasheet-derived from TI SBOS124C, rev. Jan 2026)
+* Note: TI does not publish an official PSpice/SPICE model for XTR115/XTR116.
+* Pin order matches SOIC-8 (D) package:
+*   1: VREF  (2.500 V reference output, referenced to IRET)
+*   2: IIN   (Current input, virtual ground to IRET)
+*   3: IRET  (Local return for input circuitry, VREF and VREG)
+*   4: IO    (Loop return / negative supply terminal)
+*   5: E     (External NPN emitter connection, 25 ohm internal sense to IO)
+*   6: B     (External NPN base drive)
+*   7: VP    (V+ loop supply, 7.5 V to 36 V)
+*   8: VREG  (5.0 V regulator output, referenced to IRET)
+.SUBCKT XTR115 VREF IIN IRET IO E B VP VREG
+* Internal IO sense node to measure total loop current I_OUT
+V_IO_SENSE IO_INT IO 0
+* External NPN emitter sense resistor (25 ohm per SBOS124C)
+R_E E IO_INT 25
+* Input current sense (virtual ground to IRET)
+V_IIN_SENSE IIN IIN_INT 0
+R_IIN IIN_INT IRET 10
+* Return path from IRET to IO_INT (2.475 kohm + quiescent bias)
+R_IRET IRET IO_INT 2475
+* Quiescent supply current (~200 uA typ at 24 V per SBOS124C)
+G_IQ VP IRET VALUE = {LIMIT(V(VP,IO_INT)-1.0, 0, 1) * 200u}
+* 2.500 V precision reference (pin 1)
+E_VREF VREF_INT IRET VALUE = {2.500 * LIMIT((V(VP,IO_INT)-5.0)/2.5, 0, 1)}
+R_VREF VREF_INT VREF 1
+* 5.0 V regulator (pin 8)
+E_VREG VREG_INT IRET VALUE = {5.000 * LIMIT((V(VP,IO_INT)-5.5)/2.0, 0, 1)}
+R_VREG VREG_INT VREG 10
+* Current-mirror error amplifier driving external NPN base (I_OUT = 100 * I_IN)
+B_AMP B_INT IO_INT V = LIMIT(1e4 * (100 * I(V_IIN_SENSE) - I(V_IO_SENSE)), 0, MAX(V(VP,IO_INT)-0.5, 0))
+R_B B_INT B 50
+C_COMP B_INT IO_INT 100p
+.ENDS XTR115

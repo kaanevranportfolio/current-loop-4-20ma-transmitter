@@ -1,0 +1,46 @@
+* 4-20 mA Transmitter: Reverse Polarity (-36 V) & Overvoltage/Surge Protection (K8, K9)
+.include models\XTR115_behav_v2.lib
+.include models\BCP56_16.lib
+.include models\SI2309CDS.lib
+.include models\SMBJ36A.lib
+.include models\OPA333_behav.lib
+.include models\BAV99.lib
+
+* Case 1: -36 V reverse polarity; Case 2: +36 V continuous; Case 3: +60 V transient surge (10 ohm source, 1 ms)
+.step param PCASE list 1 2 3
+.param V_START = table(PCASE, 1, -36, 2, 36, 3, 24)
+.param V_PEAK  = table(PCASE, 1, -36, 2, 36, 3, 60)
+
+V_LOOP v_src 0 PULSE({V_START} {V_PEAK} 1m 10u 100u 1m 10m)
+R_SRC v_src v_loop 10
+R_LOAD v_load 0 250
+
+X_PMOS v_loop v_gate v_prot SI2309CDS
+D_Z15 v_gate v_prot DZ15V
+.model DZ15V D(IS=1e-14 BV=15 IBV=1m RS=5)
+R_GATE v_gate iret 470k
+
+X_TVS v_prot v_load SMBJ36A
+C_BYP v_prot v_load 0.1u
+
+X_U1 vref iin iret v_load e_node b_node v_prot vreg XTR115
+X_Q1 b_node v_prot e_node BCP56_16
+
+V_IN v_in_src iret 5
+R_DIV1 v_in_src v_div 105k
+R_DIV2 v_div iret 100k
+X_CLAMP iret vreg v_div BAV99
+X_U2 v_div v_buf vreg iret v_buf OPA333
+
+R_OFF vref iin 62.5k
+R_SPAN v_buf iin 30.47k
+
+* Max step = 1 us for 10 us surge rise edge (1/10 of 10 us)
+.tran 1u 5m 0 1u
+.save V(v_loop) V(v_prot) V(v_load) I(R_LOAD)
+
+.meas TRAN i_load_max MAX I(R_LOAD)
+.meas TRAN i_load_min MIN I(R_LOAD)
+.meas TRAN v_prot_max MAX V(v_prot)-V(v_load)
+.meas TRAN v_prot_min MIN V(v_prot)-V(v_load)
+.end

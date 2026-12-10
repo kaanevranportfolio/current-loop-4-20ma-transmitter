@@ -1,0 +1,2 @@
+XTR115.pdf | https://www.ti.com/lit/ds/symlink/xtr115.pdf | 2026-12-10 | 266e9ec70b9571dc8975c0845eb33b439251bd9739d2c714585de8b9e56129ad
+XTR115.pdf.promoted-D01 | terfi docs\ref\D01_XTR115.pdf | 2026-12-10 | 266e9ec70b9571dc8975c0845eb33b439251bd9739d2c714585de8b9e56129ad

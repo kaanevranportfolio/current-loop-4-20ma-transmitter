@@ -1,3 +1,59 @@
 {
-  "_comment": "Variant gate registry. 'part' names the part the document belongs to; 'require' strings must all appear somewhere in the PDF text; 'forbid' strings must not appear on pages 1-3; 'revision' strings must appear on page 1 or 2. 'parts' (optional; absent = the single 'part') lists every device the document covers; with several, pdf_tables.py and pdf_search.py need --part <device> (intake.py --family A,B writes it). Add an entry only after reading the document identity yourself. Empty in the toolbox: every project fills its own."
+  "_comment": "Variant gate registry. 'part' names the part the document belongs to; 'require' strings must all appear somewhere in the PDF text; 'forbid' strings must not appear on pages 1-3; 'revision' strings must appear on page 1 or 2. 'parts' (optional; absent = the single 'part') lists every device the document covers; with several, pdf_tables.py and pdf_search.py need --part <device> (intake.py --family A,B writes it). Add an entry only after reading the document identity yourself. Empty in the toolbox: every project fills its own.",
+  "D01_XTR115.pdf": {
+    "part": "XTR115",
+    "parts": [
+      "XTR115"
+    ],
+    "require": [
+      "XTR115"
+    ],
+    "forbid": [],
+    "status": "UNVERIFIED",
+    "revision": [
+      "SBOS124C – JANUARY 2000 – REVISED JANUARY 2026"
+    ]
+  },
+  "D02_BCP56-16T1G.pdf": {
+    "part": "BCP56-16T1G",
+    "parts": [
+      "BCP56-16T1G"
+    ],
+    "require": [
+      "BCP56"
+    ],
+    "forbid": [],
+    "status": "UNVERIFIED",
+    "revision": [
+      "August, 2024 − Rev. 16"
+    ]
+  },
+  "D03_SI2309CDS-T1-GE3.pdf": {
+    "part": "SI2309CDS-T1-GE3",
+    "parts": [
+      "SI2309CDS-T1-GE3"
+    ],
+    "require": [
+      "SI2309CDS-T1-GE3"
+    ],
+    "forbid": [],
+    "status": "UNVERIFIED",
+    "revision": [
+      "S-82584-Rev. A, 27-Oct-08"
+    ]
+  },
+  "D04_SMBJ36A-13-F.pdf": {
+    "part": "SMBJ36A-13-F",
+    "parts": [
+      "SMBJ36A-13-F"
+    ],
+    "require": [
+      "SMBJ36"
+    ],
+    "forbid": [],
+    "status": "UNVERIFIED",
+    "revision": [
+      "Document number: DS19002 Rev. 20 - 2"
+    ]
+  }
 }
