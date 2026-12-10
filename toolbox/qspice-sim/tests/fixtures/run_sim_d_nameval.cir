@@ -1,0 +1,6 @@
+* Test-Models fixture d_nameval
+.include run_sim_dummy_model.lib
+V1 in 0 5
+R2 out 0 1k
+X1 in out FOO STEADY_STATE=1
+.end

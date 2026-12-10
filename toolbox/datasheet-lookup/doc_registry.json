@@ -1,0 +1,3 @@
+{
+  "_comment": "Variant gate registry. 'part' names the part the document belongs to; 'require' strings must all appear somewhere in the PDF text; 'forbid' strings must not appear on pages 1-3; 'revision' strings must appear on page 1 or 2. 'parts' (optional; absent = the single 'part') lists every device the document covers; with several, pdf_tables.py and pdf_search.py need --part <device> (intake.py --family A,B writes it). Add an entry only after reading the document identity yourself. Empty in the toolbox: every project fills its own."
+}

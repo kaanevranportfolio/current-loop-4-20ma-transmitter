@@ -1,0 +1,19 @@
+* NUMERICAL CANARY for LTspice (T042): same RC low-pass, 1 ns ramp and exact-solution error measure as canary_rc.cir (QSPICE).
+* Proves: the LTspice solver reproduces the exact RC ramp response at 1/2/5 tau within 0.01 % (canary_err_pct_* <= 0.01).
+* Run:    python tools\run_ltspice.py <dir>\canary_rc_ltspice.cir --simdir <dir> --canary   (copy the .cir into <dir> first; bare --canary = this netlist is the canary)
+* Limit:  every canary_err_pct_* .meas above 0.01 %, nan or failed = exit 5 (as run_sim.ps1, Rule 8).
+* Exact response for a ramp 0 -> 1 V over tr, then held (tau = R*C), for t >= tr:
+*   v(t) = 1 - (tau/tr) * ( exp(-(t-tr)/tau) - exp(-t/tau) )
+.param tau=1u tr=1n
+V_RAMP  V_IN   0      PULSE(0 1 0 {tr} {tr} 1 2)
+R_RC    V_IN   V_RC   1k
+C_RC    V_RC   0      1n
+.tran 0 10u 0 100p
+.save V(V_RC)
+.meas tran v_1tau FIND V(V_RC) AT=1u
+.meas tran v_2tau FIND V(V_RC) AT=2u
+.meas tran v_5tau FIND V(V_RC) AT=5u
+.meas tran canary_err_pct_1tau PARAM abs(v_1tau/(1-(tau/tr)*(exp(-(1u-tr)/tau)-exp(-1u/tau)))-1)*100
+.meas tran canary_err_pct_2tau PARAM abs(v_2tau/(1-(tau/tr)*(exp(-(2u-tr)/tau)-exp(-2u/tau)))-1)*100
+.meas tran canary_err_pct_5tau PARAM abs(v_5tau/(1-(tau/tr)*(exp(-(5u-tr)/tau)-exp(-5u/tau)))-1)*100
+.end

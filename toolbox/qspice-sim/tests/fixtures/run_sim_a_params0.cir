@@ -1,0 +1,6 @@
+* Test-Models fixture a_params0
+.include run_sim_dummy_model.lib
+V1 in 0 5
+R2 out 0 1k
+X1 in out FOO PARAMS: STEADY_STATE=0
+.end

@@ -1,0 +1,8 @@
+* T002 fixture g_undefined
+.include params_dummy_model.lib
+V1 in 0 5
+R2 out 0 1k
+X1 in out BAR PARAMS: STEADY_STATE=0
+.tran 0 1m
+.save V(out)
+.end

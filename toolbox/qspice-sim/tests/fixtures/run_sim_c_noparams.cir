@@ -1,0 +1,6 @@
+* Test-Models fixture c_noparams
+.include run_sim_dummy_model.lib
+V1 in 0 5
+R2 out 0 1k
+X1 in out FOO
+.end

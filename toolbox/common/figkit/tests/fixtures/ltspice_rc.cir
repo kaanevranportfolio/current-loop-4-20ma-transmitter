@@ -1,0 +1,9 @@
+* LTspice-layout fixture (T044): RC low-pass, 3 runs of .step param X
+.param X=1
+V1 V_IN 0 PULSE(0 1 0 1n 1n 1 2)
+R1 V_IN V_RC {X*1k}
+C1 V_RC 0 1n
+.step param X list 3 1 2
+.tran 0 10u 0 100n
+.save V(V_RC)
+.end

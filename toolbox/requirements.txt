@@ -1,0 +1,10 @@
+# toolbox ortak bağımlılıkları (tek venv: proje kökünde .venv). Kurulum, proje kökünden:
+#   py -3.12 -m venv .venv
+#   .venv\Scripts\python -m pip install -r toolbox\requirements.txt
+# Kilit: kurulumdan sonra `.venv\Scripts\python -m pip freeze > toolbox\requirements.lock.txt` ile tam sürümler kaydedilir.
+-r component-selector/requirements.txt
+numpy==2.5.3        # ltspice-sim, common/qraw_export, figkit (Python 3.12.10'da doğrulanmış sürüm)
+matplotlib>=3.9     # common/figkit/plotkit [A: sürüm bu makinede doğrulanmadı]
+reportlab>=4.0      # check-pdf [A: sürüm bu makinede doğrulanmadı]
+pymupdf>=1.24,<2   # datasheet-lookup, datasheet-intake, pcb-design [A: 2.x ağır ek bağımlılıklar getiriyor, bu yüzden 1.x]
+shapely>=2.0        # pcb-design (kicad_layout_audit.py), pcbscan

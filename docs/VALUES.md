@@ -1,0 +1,18 @@
+# VALUES · current design values
+The single place for decided values. Tickets, testbenches, the BOM and the schematic refer to an ID here.
+A change to a row after its milestone is frozen needs `/ms reopen` first.
+
+| ID | Quantity | Value | Unit | Tag | Source (ticket, document D-number and page, or run) | Milestone |
+|----|----------|-------|------|-----|------------------------------------------------------|-----------|
+| V01 | `I_gain` (`XTR115`/`XTR116` current gain) | 100 | A/A | [A] | `XTR115`/`XTR116` architecture baseline (pending D01 datasheet) | M1 |
+| V02 | `I_in_zero` (input current at `I_out = 4 mA`) | 40 | µA | [C] | `4 mA / 100` from V01 | M1 |
+| V03 | `I_in_fs` (input current at `I_out = 20 mA`) | 200 | µA | [C] | `20 mA / 100` from V01 | M1 |
+| V04 | `I_in_span` (`V_in = 0..10 V`) | 160 | µA | [C] | `V03 - V02 = 16 mA / 100` | M1 |
+| V05 | `R_in_direct` (direct input resistor for 0–10 V → 160 µA) | 62.5 | kΩ | [C] | `10 V / 160 µA` (note: < 100 kΩ spec; check divider/buffer in M1) | M1 |
+| V06 | `V_ref_xtr115` (`XTR115` reference voltage) | 2.500 | V | [A] | `XTR115` nominal VREF (pending D01 datasheet) | M1 |
+| V07 | `R_off_xtr115` (offset resistor for 40 µA @ 2.500 V) | 62.5 | kΩ | [C] | `2.500 V / 40 µA` | M1 |
+| V08 | `V_ref_xtr116` (`XTR116` reference voltage) | 4.096 | V | [A] | `XTR116` nominal VREF (pending D01 datasheet) | M1 |
+| V09 | `R_off_xtr116` (offset resistor for 40 µA @ 4.096 V) | 102.4 | kΩ | [C] | `4.096 V / 40 µA` | M1 |
+| V10 | `P_pass_nom_36V` (pass transistor power @ 36 V, 250 Ω, 20 mA) | 0.62 | W | [C] | `(36 V - 5 V - 0.2 V) × 20 mA` | M1 |
+| V11 | `P_pass_short_36V` (pass transistor power @ 36 V, shorted load, 20 mA) | 0.72 | W | [C] | `36 V × 20 mA` (worst-case thermal sizing) | M1 |
+| V12 | `V_comp_12V` (available loop voltage @ 12 V, 220 Ω, 20 mA) | 7.60 | V | [C] | `12 V - (220 Ω × 20 mA)` | M1 |

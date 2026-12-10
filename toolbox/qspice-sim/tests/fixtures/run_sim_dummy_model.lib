@@ -1,0 +1,4 @@
+* dummy model for the Test-Models regression test; not a vendor model
+.SUBCKT FOO IN OUT PARAMS: STEADY_STATE=0
+R1 IN OUT 1k
+.ENDS FOO

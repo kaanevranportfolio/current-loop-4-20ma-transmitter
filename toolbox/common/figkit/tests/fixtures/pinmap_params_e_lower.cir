@@ -1,0 +1,8 @@
+* T003 fixture e_lower
+.include params_dummy_model.lib
+V1 in 0 5
+R2 out 0 1k
+XU1 in out FOO params: STEADY_STATE=1
+.tran 0 1m
+.save V(out)
+.end

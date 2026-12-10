@@ -1,0 +1,9 @@
+* geometry-check fixture (00_coordination/T047): pass MOSFET, C_GD between U1_OUT (gate) and LP (drain), body tied to the source
+V1 LP 0 5
+V2 U1_OUT 0 1
+M1 LP U1_OUT SRC SRC NM
+C_GD U1_OUT LP 5p
+R_S SRC 0 1
+.model NM NMOS
+.save V(SRC)
+.tran 1u 1m

@@ -1,0 +1,8 @@
+* T003 fixture d_nameval
+.include params_dummy_model.lib
+V1 in 0 5
+R2 out 0 1k
+XU1 in out FOO STEADY_STATE=1
+.tran 0 1m
+.save V(out)
+.end

@@ -1,0 +1,4 @@
+# tools\run_ltspice.py (T041). Versions from `pip list` of Python 3.12.10 (C:\Users\kaane\AppData\Local\Programs\Python\Python312).
+numpy==2.5.3
+# spicelib and PyLTSpice are NOT installed on this machine, so the tool uses its own minimal .raw reader and does not import them.
+# If spicelib is installed later, record the exact version from pip list here before any code uses it.

@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+toolbox/component-selector/.env
+*.raw
+*.qraw
+*.op.raw
+*.fft
+*.log
+docs/ref/*.pdf
+*-backups/
+*.lck
